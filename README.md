@@ -1,3 +1,14 @@
+# AldeoMarket 6.7 · AldeoVision Max
+
+Actualización desde 6.6: subir todos los archivos a la misma raíz. Se conserva aldeomarket-v1; caché v6.7.0. Exporta copia antes.
+
+- Preparación fotográfica: giro 90°, inclinación fina, recorte manual/sugerido, avisos heurísticos de calidad. Comprueba bordes. Corrección de perspectiva manual con cuatro esquinas; no hay detección automática fiable de los vértices.
+- OCR rápido o profundo (cuatro pasadas y tramos solapados en tickets largos). Solo une tramos si coinciden líneas; alternativas visibles. Primer uso requiere internet para descargar Tesseract y modelos.
+- Evidencia de coincidencias, auditoría aritmética si existe precio impreso, revisión manual, filtro de avisos. No es probabilidad de precisión.
+- Relectura selectiva con recorte manual o coordenadas OCR disponibles; cambios explícitos, nunca automática.
+- Memoria explícita de formatos por comercio y texto; sugerencias sin modificar precios. Comparativa histórica de precios comparables de los propios tickets.
+- AldeoMeal sigue pausado. La foto y los candidatos no se guardan; la memoria de formato sí en los datos locales.
+
 # AldeoMarket 6.6 · Pack Focus
 
 ## Actualizar desde 6.5
