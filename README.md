@@ -1,3 +1,23 @@
+# AldeoMarket 6.5 · SmartNutrition
+
+## Actualizar desde 6.4
+Exporta una copia de seguridad desde la aplicación. Descomprime este ZIP y sustituye los 14 archivos en la raíz del repositorio que ya aloja AldeoMarket. Conserva la misma URL. El almacenamiento sigue siendo `aldeomarket-v1`; no se requiere migración manual. El service worker usa la caché 6.5.0. Si sigues viendo 6.4, cierra y vuelve a abrir tras completar el despliegue. No borres los datos del navegador.
+
+## AldeoMeal
+En Inicio o Despensa aparece el panel de comida y cena. Horarios iniciales: 14:00 y 21:00. Pulsa Avisos para modificarlos o desactivarlos. Registra gramos por lote de carne/pescado con peso en kg/g, en la misma base de peso de la despensa, y confirma. La opción sin carne ni pescado registra cero. Un registro por fecha y comida; no crea otro gasto. El historial y el módulo de consumo conservan los datos. No se descuenta nada sin confirmación. No hay edición/anulación de comidas en esta versión; revisa antes de confirmar. Para avisos con la app cerrada, usa dos alarmas diarias en Reloj o exporta los eventos .ics desde Avisos e impórtalos en un calendario compatible con alertas. No hay servidor push. Los eventos exportados no cambian automáticamente si editas los horarios; borra los antiguos antes de reimportar.
+
+## AldeoYield
+En Despensa, pulsa el icono de gráfico junto al alimento (peso neto y merma). Introduce gramos limpios del lote restante. Se guardan gramos brutos, netos, merma, rendimiento, coste del lote si se conoce y fecha. Se conserva el gasto original y el coste del lote aprovechable, ajustando solo el peso. Una limpieza por lote; si necesitas separar partes, crea lotes separados antes. No es una estimación automática de rendimiento ni una conversión crudo/cocido. El historial de limpieza se conserva al eliminar tickets, igual que el de consumo. La reserva de carne usa la clasificación existente (marca Carne).
+
+## AldeoVision Precision
+Hasta cuatro pasadas OCR: original, contraste, segmentación alternativa (o recorte Bonpreu/Esclat) y binarización adaptativa. Fusión conservadora: coincidencia de texto original normalizado sin duplicados, votos de dos lecturas distintas como mínimo, sin empeorar el descuadre económico; recuperación de una línea observada y corroborada que cubra exactamente el importe faltante. Los resultados requieren revisión: cuadrar el total no garantiza exactitud. Las lecturas alternativas son originales y sustituir la revisión por una de ellas puede descartar las fusiones. Primera carga del motor Tesseract externo requiere internet. Cuatro pasadas pueden tardar más y consumir más memoria. No incluye todavía enderezado de perspectiva, PDF, múltiples fotos ni confianza calibrada.
+
+## Pruebas
+Chromium con almacenamiento simulado: lote de 2 kg a 1,3 kg (65 %, merma 700 g), coste original conservado, consumo mixto 200+100 g, prevención de duplicados, registro cero, historial, generación ICS y análisis de texto de ticket Lidl (8 líneas, descuento 1,02 €, total 25,26 €), fusión de cantidad con lecturas textuales simuladas. Regresión de packs, compras parciales, eliminación de tickets y conservación de otros gastos. Pendiente: OCR de fotografía real, avisos y calendario en iPhone, actualización de caché en GitHub Pages.
+
+---
+## Documentación de versiones anteriores
+
 # AldeoMarket 6.4 | SmartView Edition
 
 Actualización sobre 6.3. Sube los 13 archivos del ZIP a la raíz del mismo repositorio GitHub Pages (incluido `smart64.js`). Conserva la URL, la clave de almacenamiento `aldeomarket-v1` y el esquema de datos. Exporta una copia antes de actualizar. La caché de la PWA cambia a 6.4.0; abre con conexión tras el despliegue y vuelve a abrir si aún aparece 6.3. No borres los datos de Safari.
