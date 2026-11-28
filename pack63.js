@@ -1,5 +1,5 @@
 'use strict';
-/* 6.3: canonical quantities, configurable packs, targeted permanent ticket deletion. */
+/* 6.4: canonical quantities, configurable packs, targeted permanent ticket deletion. */
 function packInfo(o){let size=Number(o?.pack?.size),content=Number(o?.pack?.content),qty=Number(o?.qty);if(!Number.isSafeInteger(size)||size<2||size>10000||!Number.isFinite(content)||content<=0||!Number.isFinite(qty)||qty<=0)return null;let c=qty/(size*content);if(!Number.isSafeInteger(Math.round(c))||Math.abs(c-Math.round(c))>1e-6||c<.999999)return null;return {size,content,count:Math.round(c)}}
 function packDescription(o){let p=packInfo(o);return p?` · ${p.count} ${p.count===1?'pack':'packs'} × ${p.size}${p.content!==1?' × '+num(p.content)+' '+esc(o.unit):''}`:''}
 const PACK_SIZES=[2,3,4,5,6,8,9,10,12,15,18,20,24,30];

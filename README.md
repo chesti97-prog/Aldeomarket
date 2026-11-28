@@ -1,3 +1,19 @@
+# AldeoMarket 6.4 | SmartView Edition
+
+Actualización sobre 6.3. Sube los 13 archivos del ZIP a la raíz del mismo repositorio GitHub Pages (incluido `smart64.js`). Conserva la URL, la clave de almacenamiento `aldeomarket-v1` y el esquema de datos. Exporta una copia antes de actualizar. La caché de la PWA cambia a 6.4.0; abre con conexión tras el despliegue y vuelve a abrir si aún aparece 6.3. No borres los datos de Safari.
+
+## Revisión compacta de tickets
+
+- Tras leer un ticket, los artículos aparecen plegados: nombre, cantidad, estado de revisión, importe neto y ahorro si procede. Pulsa la cabecera para desplegar o cerrar cada ficha. Puedes expandir o minimizar todos a la vez. Los campos conservan sus valores al plegarse. Las modificaciones de nombre, cantidad, importe y descuento actualizan la cabecera. Una línea nueva introducida manualmente se abre para editarla.
+- Sigue disponible toda la edición anterior: cantidad verificada, formato de packs, categoría, equivalencias, exclusión y registro parcial.
+- Para un producto sin vincular, **Añadir a mi lista (pendiente)** lo incorpora inmediatamente como próxima compra. Si ya existe un pendiente equivalente por nombre normalizado, no se añade otro. Si la cantidad no está verificada, crea 1 ud. sin precio inicial; revisa la cantidad en Compra. Si está verificada, usa la cantidad real y el importe neto como estimación. No se crean gasto ni existencias por esta acción, y el producto permanece pendiente al confirmar el ticket actual. No se vincula automáticamente en Actualizar resumen y coincidencias para ese borrador. Puedes vincularlo manualmente si cambias de intención. La acción es independiente del ticket: limpiar, excluir o eliminar el ticket no borra el pendiente creado.
+- La opción existente **Añadir a mi lista como comprado al guardar el ticket** conserva su comportamiento y requiere confirmar cantidades. El botón de envío a pendientes desactiva esa opción para el artículo y otras líneas sin vincular del mismo producto en el borrador. No se duplica el gasto del ticket.
+- Pruebas en Chromium con almacenamiento simulado: vista plegada por defecto, expansión individual y masiva, actualización de importe neto, alta de pendientes con cantidad conocida/desconocida, prevención de duplicados, confirmación del gasto sin marcar los nuevos pendientes y alta manual desplegada. Regresión 6.3: packs, compra parcial, borrado de tickets antiguos y conservación de otros registros. No se ha probado OCR fotográfico, instalación/actualización real de la PWA ni Safari en iPhone.
+
+---
+
+## Manual histórico de la 6.3 y anteriores
+
 # AldeoMarket 6.3 | SmartPack Edition
 
 Actualización directa sobre el ZIP 6.2. Conserva la clave local `aldeomarket-v1`, el formato JSON de copia de seguridad y la identidad de la PWA. El ZIP tiene 12 archivos, incluido el nuevo `pack63.js`. Exporta primero una copia de seguridad (Ajustes → Exportar), descomprime y sube todos los archivos a la raíz del repositorio GitHub Pages existente, sin cambiar la URL. Confirma los cambios y abre la app con conexión tras el despliegue. Si ves la 6.2, cierra y vuelve a abrir. No borres datos de Safari ni desinstales la PWA para actualizar.
