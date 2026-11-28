@@ -1,17 +1,21 @@
-# AldeoMarket 5.1 | Product Lens
+# AldeoMarket 5.2 | Smart Match
 
-## Actualización desde 5.0
-1. Ajustes → Exportar una copia JSON, y guárdala en Archivos.
-2. Descomprime el ZIP y sube **todos los archivos excepto README.md** a la raíz del mismo repositorio GitHub Pages. Son nueve archivos de aplicación (incluye `products51.js`). Sustituye los anteriores; no cambies el enlace.
-3. Commit changes. Abre con conexión, cierra y vuelve a abrir si todavía ves 5.0. No borres datos locales. La clave de almacenamiento sigue siendo `aldeomarket-v1`.
+## Actualizar desde 5.1
+1. Ajustes → Exportar copia JSON. Guárdala en Archivos, no en el repositorio.
+2. Descomprime el ZIP. Sube los nueve archivos de aplicación (todos excepto README.md) a la raíz del mismo repositorio GitHub Pages. `products52.js` es nuevo; `products51.js` antiguo puede quedarse sin utilizar o eliminarse. Pulsa Commit changes.
+3. Abre con internet y vuelve a abrir la app cuando haya desplegado GitHub Pages. Mantén el enlace. La clave de datos sigue siendo `aldeomarket-v1`.
 
-## Nuevo lector predeterminado: solo productos
-- Inicio → Escanear productos. Elige una foto o abre la cámara. También puedes pegar el texto reconocido por iPhone desde el desplegable. El OCR local usa Tesseract.js y necesita internet para cargar inicialmente sus recursos.
-- Se reconocen nombres, cantidades, unidades, peso y formatos de paquetes. Se omiten impuestos, descuentos, datos de pago, bolsas de caja y aparcamiento. Los importes pueden servir internamente para localizar líneas, pero no se muestran ni se guardan en el borrador de productos.
-- Una cantidad no explícita se propone como 1 unidad sin verificar. Confirma o corrige las cantidades, nombres y categorías antes de guardar. No se inventan litros o kilos. Un peso aproximado de pedido se muestra como orientación, no como peso exacto de inventario.
-- Agrupa repetidos compatibles, excluye líneas, añade productos manualmente y copia una lista limpia. Elige añadir a despensa (sin coste) o a lista de compra (pendiente y sin precio). Las equivalencias confirmadas se guardan por comercio cuando se identifica. Se advierte al guardar de nuevo una lista idéntica en el mismo destino.
-- No cambia el presupuesto, los gastos ni los precios históricos. Para registrar dinero abre Gestión económica (modo separado). Si ya has añadido la compra a la despensa en el lector de productos, desactiva Actualizar despensa al importar el ticket económico para evitar duplicar existencias. Si registras un pedido en la despensa, hazlo solo cuando lo recibas.
-- Pruebas automatizadas: transcripciones de Esclat, Lidl, papel recortado y bonÀrea, guardado sin gastos, equivalencias, agrupación y regresión de presupuesto de 5.0. La ejecución visual del navegador fue bloqueada en el entorno; no se ha probado OCR de fotos ni iPhone real.
+## Escáner principal 5.2
+- Escanea o pega texto de iPhone. Solo aparecen productos con cantidad, unidad e importe de línea. Los descuentos directos aparecen dentro del producto, con precio neto. Los datos de pago, IVA, bolsas de caja y aparcamiento no aparecen como productos. Los cargos reales excluidos se mantienen en el total como otros ajustes.
+- Distingue líneas de producto, unidades verificadas y cantidades por comprobar; si existe un recuento impreso, lo muestra por separado. No suma kilos con litros ni supone que un precio de leche corresponde a cierta cantidad de briks. Puedes corregir nombres, cantidades, unidades, importe y quitar falsos positivos.
+- Compara con la lista actual (también artículos marcados manualmente pero aún sin ticket). Coincidencias exactas normalizadas o equivalencias aprendidas se preseleccionan; las aproximadas se sugieren, no se aceptan automáticamente. El diccionario inicial usa los cuatro ejemplos y traduce términos frecuentes en catalán/castellano. Selecciona manualmente una opción si el nombre está abreviado. Se aprende una equivalencia por comercio al confirmar. Evita asociar marcas o formatos distintos si quieres mantener precios separados.
+- Productos imprevistos: marca Añadir a mi lista como comprado en los que desees incorporar. Los restantes se registran como compra real pero no se añaden a la lista. Todos los productos confirmados alimentan el historial; solo cantidades verificadas y comparables generan precios unitarios. Elige si actualizas despensa.
+- Conciliación: cantidades compatibles compradas se suman por entrada de lista. Si compras menos, se conserva una línea pendiente con la diferencia y otra comprada vinculada al ticket. Si compras más, la línea comprada recoge la cantidad real. Si las unidades no son comparables, corrige o desvincula. No se duplica el gasto al cerrar la lista.
+- Comprueba comercio, fecha real y total. Si el documento es un pedido, confirma solo después de pagar. Si falta parte del ticket, la diferencia positiva solo se registra como gasto sin desglosar si la autorizas. La pantalla muestra el presupuesto antes y después de confirmar; no cambia tu límite mensual. Bloquea tickets idénticos y avisa de otros tickets con la misma fecha, comercio y total.
+- El editor avanzado y el historial siguen accesibles desde el desplegable inferior. No vuelvas a importar allí un ticket ya confirmado. Se conserva la anulación transaccional del último ticket siempre que los registros no hayan cambiado.
+
+## Pruebas y límites
+Pruebas Node con transcripciones de los cuatro ejemplos: Esclat (20 líneas, 43,28 €), Lidl (8 líneas, 25,26 € con descuento), papel (28 productos visibles y cargos excluidos; total 90,15 € con información faltante), bonÀrea (4 líneas, 56,78 €). Se ha comprobado la compatibilidad de unidades, el rechazo de una sugerencia de leche semidesnatada para leche entera, una compra parcial y la contabilización de imprevistos en el presupuesto. No se ha probado OCR de fotos ni interfaz en un iPhone real. El lector usa heurísticas y puede cometer errores; revisa antes de confirmar. No hay API de pago; primera carga OCR necesita internet. Las fotos originales y datos personales no se incluyen.
 
 ## Referencia de la gestión económica anterior
 # AldeoMarket 5.0 | Ticket Engine + Budget Live
