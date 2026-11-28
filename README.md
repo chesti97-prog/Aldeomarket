@@ -1,3 +1,19 @@
+# AldeoMarket 5.1 | Product Lens
+
+## Actualización desde 5.0
+1. Ajustes → Exportar una copia JSON, y guárdala en Archivos.
+2. Descomprime el ZIP y sube **todos los archivos excepto README.md** a la raíz del mismo repositorio GitHub Pages. Son nueve archivos de aplicación (incluye `products51.js`). Sustituye los anteriores; no cambies el enlace.
+3. Commit changes. Abre con conexión, cierra y vuelve a abrir si todavía ves 5.0. No borres datos locales. La clave de almacenamiento sigue siendo `aldeomarket-v1`.
+
+## Nuevo lector predeterminado: solo productos
+- Inicio → Escanear productos. Elige una foto o abre la cámara. También puedes pegar el texto reconocido por iPhone desde el desplegable. El OCR local usa Tesseract.js y necesita internet para cargar inicialmente sus recursos.
+- Se reconocen nombres, cantidades, unidades, peso y formatos de paquetes. Se omiten impuestos, descuentos, datos de pago, bolsas de caja y aparcamiento. Los importes pueden servir internamente para localizar líneas, pero no se muestran ni se guardan en el borrador de productos.
+- Una cantidad no explícita se propone como 1 unidad sin verificar. Confirma o corrige las cantidades, nombres y categorías antes de guardar. No se inventan litros o kilos. Un peso aproximado de pedido se muestra como orientación, no como peso exacto de inventario.
+- Agrupa repetidos compatibles, excluye líneas, añade productos manualmente y copia una lista limpia. Elige añadir a despensa (sin coste) o a lista de compra (pendiente y sin precio). Las equivalencias confirmadas se guardan por comercio cuando se identifica. Se advierte al guardar de nuevo una lista idéntica en el mismo destino.
+- No cambia el presupuesto, los gastos ni los precios históricos. Para registrar dinero abre Gestión económica (modo separado). Si ya has añadido la compra a la despensa en el lector de productos, desactiva Actualizar despensa al importar el ticket económico para evitar duplicar existencias. Si registras un pedido en la despensa, hazlo solo cuando lo recibas.
+- Pruebas automatizadas: transcripciones de Esclat, Lidl, papel recortado y bonÀrea, guardado sin gastos, equivalencias, agrupación y regresión de presupuesto de 5.0. La ejecución visual del navegador fue bloqueada en el entorno; no se ha probado OCR de fotos ni iPhone real.
+
+## Referencia de la gestión económica anterior
 # AldeoMarket 5.0 | Ticket Engine + Budget Live
 
 ## Actualización desde 1.0, 3.0 o 4.0 (GitHub Pages)
