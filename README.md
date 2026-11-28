@@ -1,3 +1,21 @@
+# AldeoMarket 6.2 | RealPrice
+
+Actualización sobre la 6.1 original. Mantiene la clave local `aldeomarket-v1`, formato de copias y los diez archivos originales. Exporta una copia antes de actualizar; descomprime y sustituye los diez archivos en el repositorio existente, sin cambiar su URL.
+
+## Novedades 6.2
+
+- Reconoce descuentos directos (Desc., DTO, DTE, Descompte, descuentos con nombre de producto, promociones explícitas 2x1, 3x2 o segunda unidad), incluidos importes con signo final. Los cupones generales o vínculos no identificables se mantienen como ajustes separados y pueden asignarse manualmente a un producto. No convierte el ahorro resumen después del TOTAL en otro descuento.
+- En el lector, edita el descuento negativo y consulta el importe pagado y precio por unidad verificada. El catálogo conserva precio de referencia y precio pagado; los descuentos generales se distribuyen contablemente entre las líneas, no se confunden con el descuento directo. Las estimaciones futuras usan el precio de referencia, no una oferta garantizada.
+- Desmarcar un artículo comprado mediante ticket lo convierte en una nueva entrada pendiente: el ticket, gasto y despensa históricos se conservan. Marcarlo y registrar una nueva compra supone que realmente se ha comprado de nuevo. Desmarcar todos funciona también con líneas vinculadas. La anulación conservadora del ticket puede quedar bloqueada si se ha cambiado la lista o despensa desde su registro.
+- El panel de inicio y Gastos comparten selector de mes; al registrar un ticket se selecciona su mes real. El límite mensual configurado permanece constante. Al recargar, se selecciona el mes actual por defecto.
+- Se mantienen los tickets parciales y registro de solo gasto de la 6.1. La suma final debe coincidir con el total abonado; no se inventan productos. Las cantidades no impresas deben comprobarse antes de almacenar o calcular un precio por unidad.
+
+## Comprobaciones
+
+Prueba en Chromium con el HTML y scripts cargados en memoria, almacenamiento simulado: transcripción del ticket Lidl 31/10/2026 (8 líneas; total 25,26 €, boniato 3,18 - 1,02 = 2,16 €, 1,276 kg), guardado en octubre, saldo 94,74 € para límite 120 €, desmarcado sin modificar gasto, noviembre independiente. Ejemplo sintético con descuento nominativo y cupón general. No se ha probado OCR de imágenes en Safari/iPhone ni la publicación o actualización de caché en el repositorio real.
+
+---
+
 # AldeoMarket 6.1 | Ticket Flexible
 
 ## Actualizar desde 6.0
