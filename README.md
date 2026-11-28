@@ -1,3 +1,27 @@
+# AldeoMarket 6.3 | SmartPack Edition
+
+Actualización directa sobre el ZIP 6.2. Conserva la clave local `aldeomarket-v1`, el formato JSON de copia de seguridad y la identidad de la PWA. El ZIP tiene 12 archivos, incluido el nuevo `pack63.js`. Exporta primero una copia de seguridad (Ajustes → Exportar), descomprime y sube todos los archivos a la raíz del repositorio GitHub Pages existente, sin cambiar la URL. Confirma los cambios y abre la app con conexión tras el despliegue. Si ves la 6.2, cierra y vuelve a abrir. No borres datos de Safari ni desinstales la PWA para actualizar.
+
+## Packs configurables
+
+- Compra → Añadir alimento o Editar (también Favoritos y Catálogo → Añadir a compra). Elige formato individual/a granel o pack de 2, 3, 4, 5, 6, 8, 9, 10, 12, 15, 18, 20, 24, 30 o personalizado. Introduce número de packs enteros. La unidad define el contenido real: ud., kg, g, L o ml; para ud. se usa una unidad por pieza, para otras unidades indica cantidad por pieza. Ejemplo: 2 packs de 8 yogures = 16 ud.; 2 packs de 9 briks de 1 L = 18 L.
+- Opcionalmente introduce el precio de un pack y pulsa Calcular precio total. El campo de precio total sigue siendo editable. Si cambias cantidades posteriormente, revisa el importe o recalcula. La vista muestra el total de unidades, precio por pack y por unidad. Usar último precio del catálogo compara la cantidad real y la unidad verificada. Los formatos se conservan al guardar favoritos.
+- El almacenamiento interno utiliza cantidad real, con metadatos de formato adicionales para la lista. La despensa y sus consumos operan con cantidad real. Para registrar compra parcial, la cantidad restante queda pendiente; si ya no equivale a packs completos, se muestra como cantidad individual para no inventar un formato. Los registros anteriores se conservan, sin asumir tamaños de paquetes desconocidos.
+- En el lector de tickets, abre Convertir cantidad de packs dentro del producto, introduce el número de paquetes, piezas por paquete, unidad real y contenido por pieza, y pulsa Aplicar formato. Esto verifica la cantidad, no cambia el importe. No se presume que el formato comprado sea idéntico al previsto en la lista. Revisa siempre el envase o ticket original; no se han añadido reglas de OCR automáticas nuevas.
+
+## Eliminar ticket completo
+
+- En Gastos o Escanear compra, baja a Mis tickets. Pulsa la papelera junto al ticket, o Ver → Eliminar ticket completo. Se permite cualquier ticket activo o anulado, incluidos antiguos sin transacción reversible. Revisa comercio, fecha, importe y efectos, y confirma definitivamente.
+- Se borra el ticket, sus líneas de historial de precios y los gastos vinculados por identificador. Se recalcula el mes correspondiente, sin cambiar el límite mensual. No se tocan otros tickets o gastos manuales. El catálogo/diccionario mantiene las fichas y equivalencias ya aprendidas; el historial de precios se calcula sin el ticket eliminado.
+- Por defecto se eliminan los lotes restantes vinculados. Marca Conservar existencias para conservarlos como lotes independientes. No se reconstruye ni elimina el consumo ya registrado. Los productos que aún estén vinculados y ya existían en la lista vuelven a pendientes; los añadidos exclusivamente por el ticket se eliminan si se conoce su procedencia. Los antiguos sin metadatos de procedencia se conservan pendientes. Las líneas ya desvinculadas por el usuario no se alteran. Los precios automáticos pendientes se revisan cuando se puede identificar de forma conservadora que proceden del ticket eliminado; las ediciones manuales se respetan. Si se había modificado el precio manualmente o no se conoce la procedencia, puede ser necesario revisarlo.
+- La operación es definitiva. Exporta copia de seguridad si puedes necesitar restaurar el ticket. Sustituye la antigua anulación restringida al último ticket. Las secciones históricas de este manual describen versiones previas.
+
+## Pruebas 6.3
+
+Chromium, con HTML y scripts cargados en memoria y localStorage simulado: alta, edición, favoritos, 2 × 8 yogures a 2,40 €/pack (16 unidades, 4,80 €), traspaso a despensa y gasto, pack de 9 L, conversión de 2 × 6 en revisión, eliminación de un ticket anterior sin afectar otro posterior, opción de conservar stock, persistencia serializada, conciliación parcial de 16 unidades previstas frente a 6 compradas y eliminación de una compra imprevista vinculada. Sin errores JavaScript en estas pruebas. Pendiente validación en iPhone real, OCR de imagen, instalación/despliegue y actualización de caché real. Se mantiene la funcionalidad anterior, pero no se ha ejecutado una regresión exhaustiva de todos los módulos.
+
+---
+
 # AldeoMarket 6.2 | RealPrice
 
 Actualización sobre la 6.1 original. Mantiene la clave local `aldeomarket-v1`, formato de copias y los diez archivos originales. Exporta una copia antes de actualizar; descomprime y sustituye los diez archivos en el repositorio existente, sin cambiar su URL.
