@@ -1,3 +1,21 @@
+# AldeoMarket 6.1 | Ticket Flexible
+
+## Actualizar desde 6.0
+1. Ajustes → Exportar copia JSON. Guárdala fuera de GitHub.
+2. Descomprime y sube los diez archivos de aplicación (todos excepto README.md) a la raíz del mismo repositorio. Commit changes.
+3. Abre la aplicación con internet. Si sigue apareciendo 6.0, cierra y vuelve a abrir después del despliegue. Se conserva la clave local aldeomarket-v1; no borres Safari ni desinstales.
+
+## Novedades de 6.1
+- Guardar ticket parcial: si la suma de productos y ajustes es inferior al total pagado, ya no hay que marcar una casilla. El diálogo final informa de la diferencia y solicita confirmación. Se conserva el total real pagado en el mes correspondiente. La diferencia es gasto sin desglosar (Otros), nunca un producto ni un precio inventado.
+- Excluir un producto en revisión: no se añade a lista, despensa, catálogo ni historial de precios. Si tenía descuento directo, se excluye el importe neto. El total pagado no cambia automáticamente. En Productos excluidos puedes recuperar cualquier línea antes de guardar, con sus datos y coincidencias. La exclusión no borra artículos de tu lista de compra preexistente.
+- Guardar solo gasto: permite registrar el total incluso sin productos reconocidos o cuando la suma reconocida supera el total. No actualiza lista, catálogo, precios ni despensa. Si quieres guardar productos y la suma supera el total, corrige sus importes o excluye líneas antes de confirmar.
+- Introducir ticket manualmente: permite abrir el resumen incluso si el OCR no recuperó nada. Comercio, fecha real no futura y total pagado siguen siendo obligatorios. Si hay productos con datos o coincidencias incompatibles, corrígelos, desvincúlalos, exclúyelos o utiliza Guardar solo gasto.
+- Mantiene la protección contra duplicados, el presupuesto configurado, la anulación conservadora y el escáner 6.0. No se guarda ningún gasto sin confirmación. El editor avanzado conserva su funcionamiento anterior; usa el lector principal para el guardado flexible.
+
+## Pruebas de 6.1
+Node: sintaxis de todos los scripts; cuatro transcripciones de tickets y regresión con textos OCR previamente extraídos de Esclat; conciliación de importes, compras parciales, extras, comparación, duplicados y anulación. Pruebas nuevas: exclusión y recuperación de líneas, guardado de Esclat por 43,28 EUR tras excluir 5,73 EUR, Lidl por 25,26 EUR excluyendo boniato con descuento neto 2,16 EUR, ticket recortado de 90,15 EUR con 32,52 EUR sin desglosar, exclusión total de productos, modo solo gasto y rechazo de importes excesivos en modo de productos. No se ha probado la interfaz ni la cámara en un iPhone real. No incluye fotografías ni datos personales.
+
+## Referencia de 6.0 y versiones anteriores
 # AldeoMarket 6.0 | AldeoVision Intelligence
 
 ## Actualizar desde 5.2
