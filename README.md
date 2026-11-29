@@ -1,3 +1,7 @@
+## Corrección de marcación · 6.8 (revisión interna 1)
+
+El amarillo queda reservado a posibles packs pendientes de leche, agua y yogures. Las dudas generales del OCR se muestran en gris y los errores de cálculo en rojo; ambos permanecen en el filtro de avisos. La identificación se basa en el nombre del producto y una lista conservadora de variantes. Si una marca o abreviatura desconocida impide identificarlo, corrige el nombre. Se conserva la versión visible 6.8 y se renueva la caché de instalación.
+
 # AldeoMarket 6.8 · Essential Edition
 
 ## Actualización

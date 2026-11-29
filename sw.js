@@ -1,4 +1,4 @@
-const CACHE='aldeomarket-v6.8.0';
+const CACHE='aldeomarket-v6.8.1';
 const ASSETS=['./','./index.html','./intelligence.js','./pro.js','./ticket5.js','./products52.js','./vision6.js','./pack63.js','./smart64.js','./meal65.js','./pack66.js','./vision67.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-180.png','./icon-maskable.png','./brand-mark.png','./brand-logo.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(a=>new Request(a,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('aldeomarket-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

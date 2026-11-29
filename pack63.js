@@ -1,6 +1,18 @@
 'use strict';
 /* 6.4: canonical quantities, configurable packs, targeted permanent ticket deletion. */
-function pack68Family(name){let s=aiNorm(name).replace(/^(?:(?:\d+|pack|packs|multipack|paquete|paquet|de)\s+)+/,'');if(/^(?:leche|llet)\b/.test(s)&&!/\b(?:condensada|evaporada|polvo|pols|coco|avena|civada|almendra|ametlla|soja|arroz|arros|corporal|limpiadora|limpiador|solar)\b/.test(s))return 'milk';if(/^(?:agua|aigua)\b/.test(s)&&!/\b(?:oxigenada|destilada|micelar|colonia|plancha|planxa|azahar|coco|floral|perfumada)\b/.test(s))return 'water';if(/^(?:yogur(?:t|tes|ts|es)?|iogur(?:t|tes|ts|es)?)\b/.test(s))return 'yogurt';return null}
+// Strict positive identification: never use category, price, or unrelated raw OCR text.
+function pack68Family(name){
+ let s=aiNorm(name).replace(/^(?:(?:\d+|pack|packs|multipack|paquete|paquet|de|ofe)\s+)+/,'');
+ let m=s.match(/^(leche|llet|agua|aigua|yogur(?:t|tes|ts|es)?|iogur(?:t|tes|ts|es)?)(?:\s+(.*))?$/);if(!m)return null;
+ let family=/^(?:leche|llet)$/.test(m[1])?'milk':/^(?:agua|aigua)$/.test(m[1])?'water':'yogurt';
+ let common=new Set('de del la el amb con sin sense en y i pack packs multipack paquete paquetes paquet paquets brik briks bric brics brick bricks botella botellas ampolla ampolles unidad unidades unitat unitats ud uds u x l litro litros litre litres ml cl g gr kg natural natur bio eco ecologica ecologic ecologico bonpreu esclat bonarea hacendado milbona lidl mercadona aldi danone nestle pascual asturiana puleva kaiku lanjaron fontvella bezoya veri evian aquarel solan cabras'.split(' '));
+ let words={milk:'entera entero ent sencer sencera semi semidesnatada desnatada desnatada semidesnatat fresca fresc pasteurizada pasteuritzada uht lactosa vaca cabra ovella oveja calcio calci proteina proteines enriquecida alta baixa grasa greix desnatat',water:'mineral minerals gas gaseosa carbonatada carbonat amb baixa debil molt mineralizacion mineralitzacio fuente manantial deu potable',yogurt:'naturales naturals griego griega grec grecs azucarado azucarados ensucrat ensucrats desnatado desnatados desnatat desnatats entero entera sencer sencera semidesnatado lactosa cremoso cremosos cremos cremosa liquido liquid bebible beure fresa maduixa limon llimona vainilla coco chocolate xocolata frutas fruita fruites platano banana melocoton pressec frutos rojos bosc sabor sabores proteico proteina proteines skyr cero integral bifidus'};
+ let allowed=new Set(words[family].split(' '));
+ let tail=(m[2]||'').split(' ').filter(Boolean);
+ // Reject derivatives and composite foods even when the first word is a valid family.
+ if(tail.some(t=>!common.has(t)&&!allowed.has(t)&&!/^(?:x?\d+(?:x\d+)*(?:ml|cl|l|g|kg|u|ud)?|0)$/.test(t)))return null;
+ return family;
+}
 function pack68Allowed(o){return !!pack68Family(typeof o==='string'?o:o?.name)}
 function packInfo(o){if(!pack68Allowed(o))return null;let size=Number(o?.pack?.size),content=Number(o?.pack?.content),qty=Number(o?.qty);if(!Number.isSafeInteger(size)||size<2||size>10000||!Number.isFinite(content)||content<=0||!Number.isFinite(qty)||qty<=0)return null;let c=qty/(size*content);if(!Number.isSafeInteger(Math.round(c))||Math.abs(c-Math.round(c))>1e-6||c<.999999)return null;return {size,content,count:Math.round(c)}}
 function packDescription(o){let p=packInfo(o);return p?` · ${p.count} ${p.count===1?'pack':'packs'} × ${p.size}${p.content!==1?' × '+num(p.content)+' '+esc(o.unit):''}`:''}
