@@ -1,3 +1,26 @@
+# AldeoMarket 7.0 · SmartCart
+
+Actualización sobre 6.8 corregida. La clave de datos sigue siendo `aldeomarket-v1`; no borres el almacenamiento. Haz una copia de seguridad antes de actualizar y conserva la misma URL.
+
+## Compra
+- **Preparar:** catálogo base de 180 referencias en 11 grupos. Abre una categoría o busca por nombre; marca lo que necesitas. Los productos no elegidos no forman parte del carrito, no se contabilizan y no se ofrecen automáticamente como coincidencias de una compra activa. Los productos propios, conocidos y favoritos se incorporan a la vista del catálogo sin duplicar la identidad por nombre normalizado. Los favoritos existentes aportan sus cantidades y formatos.
+- **En tienda:** muestra solo tu lista activa. Desmarca lo que metes en el carro; pasa a la sección de recogidos. Puedes devolverlo a pendientes. Nada se gasta hasta confirmar una compra. Se mantiene la selección al cerrar y abrir la aplicación; el modo de pantalla se reinicia a Preparar al recargar.
+- Edita cantidades y formatos con el lápiz. Los formatos especiales de packs se mantienen exclusivamente para leche, agua y yogures. Las unidades normales representan la cantidad real; puedes ajustar peso, volumen o unidades antes de escanear.
+- La previsión suma precios anotados o estimados a partir de tickets comparables; indica los artículos sin precio. No es el gasto efectivo. Si no hay precio comparable no se inventa uno.
+- **Escanear ticket** utiliza el motor AldeoVision de 6.8 corregida y la misma lista activa, incluidos los artículos ya recogidos. Revisa cantidades, coincidencias y posibles packs como siempre. **Cerrar registrados** retira únicamente las filas vinculadas a tickets ya guardados, sin borrar tickets, gastos ni existencias.
+- **Registrar sin ticket** es una alternativa, no un paso previo a escanear el mismo ticket. Confirma importes reales y si deseas registrar gastos/despensa. Si registras manualmente, no importes la misma compra después. Higiene y hogar no se añaden a la despensa alimentaria por esta vía.
+- Los productos no seleccionados siguen disponibles para la próxima compra. No se añade un catálogo ficticio al historial de compras ni se modifica el presupuesto mensual al marcar/desmarcar.
+
+## Actualización
+Sube los 21 archivos del ZIP (incluido el nuevo `shop70.js` y `sw.js` actualizado) al mismo repositorio de GitHub Pages. Vuelve a abrir la app; si ves la versión anterior, ciérrala y vuelve a abrirla tras la publicación. No elimines la app ni su almacenamiento sin exportar primero tus datos.
+
+## Verificación
+Pruebas de interfaz en Chromium móvil simulado con HTML y scripts reales, y almacenamiento simulado: selección/desselección, recuperación de la selección guardada, marcado en tienda, packs de leche (2 × 6 L), registro manual de leche y detergente sin incorporar el detergente a la despensa, conciliación de ocho artículos del ticket de Lidl (25,26 €, descuento de 1,02 €), vinculación y cierre de una fila registrada sin modificar el gasto. No se ha probado el OCR de fotografías, el service worker en un origen publicado ni Safari/iOS real. No hay sincronización remota. El catálogo base es una selección de productos habituales, no un inventario exhaustivo ni una fuente de precios de supermercado.
+
+---
+
+## Historial de versiones anteriores
+
 ## Corrección de marcación · 6.8 (revisión interna 1)
 
 El amarillo queda reservado a posibles packs pendientes de leche, agua y yogures. Las dudas generales del OCR se muestran en gris y los errores de cálculo en rojo; ambos permanecen en el filtro de avisos. La identificación se basa en el nombre del producto y una lista conservadora de variantes. Si una marca o abreviatura desconocida impide identificarlo, corrige el nombre. Se conserva la versión visible 6.8 y se renueva la caché de instalación.
