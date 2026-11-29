@@ -1,3 +1,26 @@
+# AldeoMarket 6.8 · Essential Edition
+
+## Actualización
+1. Exporta una copia de seguridad desde Ajustes antes de actualizar.
+2. Descomprime el ZIP y sustituye todos los archivos en la raíz del mismo repositorio GitHub Pages. Mantén la misma URL.
+3. Confirma los cambios y, después del despliegue, vuelve a abrir la aplicación. La caché pasa a `aldeomarket-v6.8.0`. No borres los datos del navegador.
+
+## Novedades
+- Pack Focus: solo leche, agua y yogures (nombres en castellano y catalán) muestran el selector de formato en Compra y Favoritos, la conversión manual, los avisos amarillos y las sugerencias de formatos de AldeoVision. Se reconocen las familias por nombre normalizado; si el OCR no identifica bien el alimento, corrige su nombre. No se considera leche condensada, agua oxigenada o productos similares como packs de leche/agua.
+- Compra individual o pack configurable. Atajos de tamaños habituales según el alimento en el lector; se mantiene el tamaño personalizado. Los importes de los tickets no se alteran al convertir cantidades.
+- Los datos históricos y las cantidades reales de otros alimentos se mantienen. Las cantidades explícitas del ticket (por ejemplo 12 huevos) siguen siendo válidas; no activan el flujo de packs. Al editar un producto no elegible, se mantiene su cantidad real y deja de tener formato de pack. No se purgan formatos antiguos almacenados; no se sugieren para otras familias.
+- Nueva identidad: logotipo aportado por el usuario, símbolo en cabecera, iconos de instalación iOS/PWA, favicon y versión maskable con margen seguro. El logotipo completo se incluye como `brand-logo.png`. Ajustes visuales de contraste, espaciado, foco y pantalla estrecha; modo oscuro mantenido.
+- Se conserva la arquitectura y el lector 6.7 (giro, recorte, perspectiva manual, OCR multipasada, evidencias, memoria y relectura de zonas), gestión de gastos y tickets, despensa y AldeoYield. AldeoMeal permanece pausado tal como en 6.7.
+
+## Verificación realizada
+- Sintaxis de todos los scripts con Node.
+- Chromium a 390 px de ancho con HTML y scripts cargados localmente y almacenamiento simulado: formulario dinámico, dos packs de ocho yogures, dos packs de seis litros, edición del pack, cambio de familia sin pérdida de cantidades, lector de texto Lidl (8 productos, descuento de 1,02 €, total 25,26 €, únicamente leche resaltada), conversión de leche a seis litros sin alterar el importe, cambio de familia en revisión y logo visible. Sin errores JS en estas pruebas.
+- No se ha ejecutado OCR sobre fotografías en esta actualización, ni probado en Safari/iPhone o desplegado en GitHub Pages. La actualización de los iconos instalados depende de la caché de iOS; exporta una copia antes de reinstalar el acceso directo si fuese necesario.
+
+---
+
+## Historial de versiones anteriores
+
 # AldeoMarket 6.7 · AldeoVision Max
 
 Actualización desde 6.6: subir todos los archivos a la misma raíz. Se conserva aldeomarket-v1; caché v6.7.0. Exporta copia antes.
